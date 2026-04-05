@@ -1,0 +1,42 @@
+{
+  "name": "claude-max-api-proxy",
+  "version": "1.1.0",
+  "description": "Use your Claude Max subscription with any OpenAI-compatible client. Wraps Claude Code CLI as an OpenAI-compatible API server.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "claude-max-api": "dist/server/standalone.js"
+  },
+  "scripts": {
+    "start": "node dist/server/standalone.js",
+    "test": "echo \"No tests yet\""
+  },
+  "keywords": [
+    "claude",
+    "anthropic",
+    "claude-code",
+    "claude-max",
+    "openai-compatible",
+    "api-server",
+    "openclaw",
+    "llm",
+    "ai"
+  ],
+  "author": "saraivabr",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saraivabr/claude-max-api-proxy"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "uuid": "^11.0.5"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ]
+}
