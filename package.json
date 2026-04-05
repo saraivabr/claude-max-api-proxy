@@ -1,15 +1,19 @@
 {
   "name": "claude-max-api-proxy",
   "version": "1.1.0",
-  "description": "Use your Claude Max subscription with any OpenAI-compatible client. Wraps Claude Code CLI as an OpenAI-compatible API server.",
+  "description": "Use your Claude Max subscription with any OpenAI-compatible client. Wraps Claude Code CLI as an OpenAI-compatible HTTP server.",
   "type": "module",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "bin": {
     "claude-max-api": "dist/server/standalone.js"
   },
   "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
     "start": "node dist/server/standalone.js",
-    "test": "echo \"No tests yet\""
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "claude",
@@ -17,7 +21,7 @@
     "claude-code",
     "claude-max",
     "openai-compatible",
-    "api-server",
+    "api-proxy",
     "openclaw",
     "llm",
     "ai"
@@ -28,15 +32,27 @@
     "type": "git",
     "url": "https://github.com/saraivabr/claude-max-api-proxy"
   },
+  "bugs": {
+    "url": "https://github.com/saraivabr/claude-max-api-proxy/issues"
+  },
+  "homepage": "https://github.com/saraivabr/claude-max-api-proxy#readme",
   "dependencies": {
     "express": "^4.21.2",
     "uuid": "^11.0.5"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.7",
+    "@types/uuid": "^10.0.0",
+    "typescript": "^5.7.3"
   },
   "engines": {
     "node": ">=20"
   },
   "files": [
     "dist",
-    "README.md"
+    "docs",
+    "README.md",
+    "LICENSE"
   ]
 }
